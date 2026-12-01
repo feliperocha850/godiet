@@ -15,6 +15,12 @@ export const ICONES_MENU = {
   planos: svg('<path d="M12 6.5C10.2 5 7.6 4.5 4.5 4.6v12.9c3.1-.1 5.7.4 7.5 1.9 1.8-1.5 4.4-2 7.5-1.9V4.6c-3.1-.1-5.7.4-7.5 1.9z"/><path d="M12 6.5v12.9"/>'),
   /** Aulas: tela com botão de reproduzir */
   aulas: svg('<rect x="3" y="4.5" width="18" height="12.5" rx="2.5"/><path d="m10.3 8.3 4.2 2.45-4.2 2.45z" fill="currentColor"/><path d="M8 20.5h8"/>'),
+  /** Mais: três listras */
+  mais: svg('<path d="M4.5 7h15M4.5 12h15M4.5 17h15"/>'),
+  /** Calculadora */
+  calculadora: svg('<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/>'),
+  /** Privacidade: escudo */
+  privacidade: svg('<path d="M12 3.5 5 6v5.5c0 4.2 2.9 7.4 7 9 4.1-1.6 7-4.8 7-9V6z"/><path d="m9.2 12.2 2 2 3.6-4"/>'),
   /** Sair: porta com seta */
   sair: svg('<path d="M10 4.5H6.5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2H10"/><path d="M15 8.5 19 12l-4 3.5M19 12H9.5"/>'),
 };

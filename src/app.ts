@@ -10,6 +10,7 @@ import { renderAulas } from './views/aulas';
 import { renderPrivacidade } from './views/privacidade';
 import { renderAdmin } from './views/admin';
 import { renderPlanos } from './views/planos';
+import { renderMais, ROTAS_MAIS } from './views/mais';
 import { topoHtml } from './views/util';
 
 export interface DepsApp {
@@ -35,6 +36,16 @@ const ROTAS: Record<string, (el: HTMLElement, ctx: Contexto) => void> = {
   '#/admin': (el) => renderAdmin(el),
 };
 
+/** Destaca no menu inferior a aba da tela atual (Mais cobre as telas que moram dentro dele). */
+function marcarAtivo(raiz: HTMLElement, hash: string): void {
+  const h = hash || '#/';
+  const alvo = ROTAS_MAIS.includes(h) ? '#/mais' : h.startsWith('#/planos') ? '#/planos' : h === '#/' || h === '#/cardapio' || h === '#/compras' ? h : '#/';
+  raiz.querySelectorAll('nav.inferior a').forEach((a) => {
+    if (a.getAttribute('href') === alvo) a.setAttribute('aria-current', 'page');
+    else a.removeAttribute('aria-current');
+  });
+}
+
 let ouvinte: (() => void) | null = null;
 
 export async function montar(raiz: HTMLElement, deps: DepsApp): Promise<void> {
@@ -53,16 +64,18 @@ export async function montar(raiz: HTMLElement, deps: DepsApp): Promise<void> {
     ${topoHtml()}
     <main id="conteudo"></main>
     <nav class="inferior">
-      <a href="#/">${ICONES_MENU.hoje}<span>Hoje</span></a><a href="#/cardapio">${ICONES_MENU.cardapio}<span>Cardápio</span></a><a href="#/compras">${ICONES_MENU.compras}<span>Compras</span></a><a href="#/checkin">${ICONES_MENU.checkin}<span>Check-in</span></a><a href="#/planos">${ICONES_MENU.planos}<span>Planos</span></a><a href="#/aulas">${ICONES_MENU.aulas}<span>Aulas</span></a><button type="button" class="sair" data-acao="sair">${ICONES_MENU.sair}<span>Sair</span></button>
+      <a href="#/">${ICONES_MENU.hoje}<span>Hoje</span></a><a href="#/cardapio">${ICONES_MENU.cardapio}<span>Cardápio</span></a><a href="#/compras">${ICONES_MENU.compras}<span>Compras</span></a><a href="#/planos">${ICONES_MENU.planos}<span>Planos</span></a><a href="#/mais" data-mais>${ICONES_MENU.mais}<span>Mais</span></a>
     </nav>`;
-  raiz.querySelector('[data-acao=sair]')!.addEventListener('click', async () => {
+  const sair = async () => {
     await deps.sair?.();
     void montar(raiz, deps);
-  });
+  };
   const conteudo = raiz.querySelector('#conteudo') as HTMLElement;
   const desenhar = () => {
     const hash = window.location.hash;
-    (ROTAS[hash] ?? (hash.startsWith('#/planos/') ? renderPlanos : renderHoje))(conteudo, ctx);
+    if (hash === '#/mais') renderMais(conteudo, () => void sair());
+    else (ROTAS[hash] ?? (hash.startsWith('#/planos/') ? renderPlanos : renderHoje))(conteudo, ctx);
+    marcarAtivo(raiz, hash);
     try { window.scrollTo(0, 0); } catch { /* ambiente sem rolagem */ }
   };
   if (ouvinte) window.removeEventListener('hashchange', ouvinte);

@@ -192,7 +192,7 @@ describe('Menu inferior', () => {
     const a = el();
     await montar(a, { ctx, acesso: async () => 'ativo', login: { pedirCodigo: async () => ({ ok: true as const }), confirmarCodigo: async () => true } });
     const itens = [...a.querySelectorAll('nav.inferior > *')];
-    expect(itens.map((i) => i.textContent!.trim())).toEqual(['Hoje', 'Cardápio', 'Compras', 'Check-in', 'Planos', 'Aulas', 'Sair']);
+    expect(itens.map((i) => i.textContent!.trim())).toEqual(['Hoje', 'Cardápio', 'Compras', 'Planos', 'Mais']);
     for (const i of itens) expect(i.querySelector('svg[aria-hidden="true"]')).not.toBeNull();
   });
 });
@@ -303,14 +303,39 @@ describe('Aulas e app', () => {
     expect(a.textContent).not.toContain('Lanche da tarde');
     expect(a.querySelector('nav.inferior')).toBeNull();
   });
-  it('o menu tem o botão Sair', async () => {
+  it('a tela Mais tem o botão Sair', async () => {
     const { ctx } = criarCtx({ prefs: { kcal: 1100 } });
     const login = { pedirCodigo: async () => ({ ok: true as const }), confirmarCodigo: async () => true };
     let saiu = false;
     const a = el();
     await montar(a, { ctx, acesso: async () => 'ativo', login, sair: async () => void (saiu = true) });
+    window.location.hash = '#/mais';
+    window.dispatchEvent(new HashChangeEvent('hashchange'));
     (a.querySelector('[data-acao=sair]') as HTMLElement).click();
     await new Promise((r) => setTimeout(r, 0));
     expect(saiu).toBe(true);
+  });
+});
+
+describe('Tela Mais', () => {
+  const abrir = async (hash: string) => {
+    const { ctx } = criarCtx({ prefs: { kcal: 1100 } });
+    const a = el();
+    window.location.hash = hash;
+    await montar(a, { ctx, acesso: async () => 'ativo', login: { pedirCodigo: async () => ({ ok: true as const }), confirmarCodigo: async () => true } });
+    return a;
+  };
+  it('reúne check-in, calculadora, aulas e privacidade', async () => {
+    const a = await abrir('#/mais');
+    for (const h of ['#/checkin', '#/calculadora', '#/aulas', '#/privacidade']) expect(a.querySelector(`main a[href="${h}"]`)).not.toBeNull();
+    expect(a.querySelector('main h1')!.textContent).toBe('Mais');
+  });
+  it('o botão Mais fica ativo nas telas que moram nele', async () => {
+    for (const h of ['#/mais', '#/checkin', '#/aulas']) {
+      const a = await abrir(h);
+      expect(a.querySelector('nav.inferior a[aria-current=page]')!.textContent).toContain('Mais');
+    }
+    const b = await abrir('#/compras');
+    expect(b.querySelector('nav.inferior a[aria-current=page]')!.textContent).toContain('Compras');
   });
 });
