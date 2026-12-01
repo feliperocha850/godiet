@@ -11,6 +11,8 @@ export const ICONES_MENU = {
   compras: svg('<path d="M9.5 6.5h10M9.5 12h10M9.5 17.5h10"/><path d="m3.8 6.5 1.2 1.2 2-2.4M3.8 12l1.2 1.2 2-2.4M3.8 17.5l1.2 1.2 2-2.4"/>'),
   /** Check-in: círculo com marca de verificado */
   checkin: svg('<circle cx="12" cy="12" r="9"/><path d="m7.8 12.4 3 3 5.6-6.2"/>'),
+  /** Planos de devocional: livro aberto */
+  planos: svg('<path d="M12 6.5C10.2 5 7.6 4.5 4.5 4.6v12.9c3.1-.1 5.7.4 7.5 1.9 1.8-1.5 4.4-2 7.5-1.9V4.6c-3.1-.1-5.7.4-7.5 1.9z"/><path d="M12 6.5v12.9"/>'),
   /** Aulas: tela com botão de reproduzir */
   aulas: svg('<rect x="3" y="4.5" width="18" height="12.5" rx="2.5"/><path d="m10.3 8.3 4.2 2.45-4.2 2.45z" fill="currentColor"/><path d="M8 20.5h8"/>'),
   /** Sair: porta com seta */

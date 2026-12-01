@@ -1,4 +1,5 @@
 import type { Cardapio, CheckIn, Mensagem } from '../domain/types';
+import type { Plano, Progresso } from '../domain/planos';
 
 export type Preferencias = {
   kcal: number | null;
@@ -15,6 +16,9 @@ export interface Contexto {
   versiculos: Mensagem[];
   incentivos: Mensagem[];
   reflexoes: Mensagem[];
+  planos: Plano[];
+  /** Progresso nos planos de devocional (guardado no aparelho, por conta). */
+  progressoPlanos: { get(): Progresso; set(p: Progresso): void };
   prefs: { get(): Preferencias; set(p: Preferencias): void };
   checkins: {
     get(dia: string): CheckIn | null;

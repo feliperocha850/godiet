@@ -89,3 +89,9 @@ nav.inferior .icone-menu { width: 24px; height: 24px; }
 form.cartao input:not([type=radio]), form.cartao select { color: var(--texto); -webkit-text-fill-color: var(--texto); opacity: 1; width: 100%; padding: .6rem; font: inherit; border: 1px solid var(--verde-medio); border-radius: 10px; background: var(--branco); }
 form.cartao label { font-weight: 600; }
 .topo .logo { width: 36px; height: 36px; border-radius: 9px; box-shadow: 0 1px 3px rgba(0, 0, 0, .25); }
+
+nav.inferior a, nav.inferior .sair { min-width: 0; flex: 1; }
+progress { width: 100%; max-width: 20rem; height: .8rem; accent-color: var(--verde-escuro); vertical-align: middle; }
+.cartao h3 { margin: 1rem 0 .2rem; font-size: 1rem; color: var(--verde-escuro); }
+nav.inferior { padding: .5rem .2rem; }
+nav.inferior a, nav.inferior .sair { font-size: .68rem; padding: .3rem .1rem; }

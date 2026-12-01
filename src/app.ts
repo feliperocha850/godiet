@@ -9,6 +9,7 @@ import { renderCalculadora } from './views/calculadora';
 import { renderAulas } from './views/aulas';
 import { renderPrivacidade } from './views/privacidade';
 import { renderAdmin } from './views/admin';
+import { renderPlanos } from './views/planos';
 import { topoHtml } from './views/util';
 
 export interface DepsApp {
@@ -27,6 +28,7 @@ const ROTAS: Record<string, (el: HTMLElement, ctx: Contexto) => void> = {
   '#/cardapio': renderCardapio,
   '#/compras': renderCompras,
   '#/checkin': renderCheckin,
+  '#/planos': renderPlanos,
   '#/aulas': renderAulas,
   '#/calculadora': renderCalculadora,
   '#/privacidade': (el) => renderPrivacidade(el),
@@ -51,7 +53,7 @@ export async function montar(raiz: HTMLElement, deps: DepsApp): Promise<void> {
     ${topoHtml()}
     <main id="conteudo"></main>
     <nav class="inferior">
-      <a href="#/">${ICONES_MENU.hoje}<span>Hoje</span></a><a href="#/cardapio">${ICONES_MENU.cardapio}<span>Cardápio</span></a><a href="#/compras">${ICONES_MENU.compras}<span>Compras</span></a><a href="#/checkin">${ICONES_MENU.checkin}<span>Check-in</span></a><a href="#/aulas">${ICONES_MENU.aulas}<span>Aulas</span></a><button type="button" class="sair" data-acao="sair">${ICONES_MENU.sair}<span>Sair</span></button>
+      <a href="#/">${ICONES_MENU.hoje}<span>Hoje</span></a><a href="#/cardapio">${ICONES_MENU.cardapio}<span>Cardápio</span></a><a href="#/compras">${ICONES_MENU.compras}<span>Compras</span></a><a href="#/checkin">${ICONES_MENU.checkin}<span>Check-in</span></a><a href="#/planos">${ICONES_MENU.planos}<span>Planos</span></a><a href="#/aulas">${ICONES_MENU.aulas}<span>Aulas</span></a><button type="button" class="sair" data-acao="sair">${ICONES_MENU.sair}<span>Sair</span></button>
     </nav>`;
   raiz.querySelector('[data-acao=sair]')!.addEventListener('click', async () => {
     await deps.sair?.();
@@ -59,7 +61,8 @@ export async function montar(raiz: HTMLElement, deps: DepsApp): Promise<void> {
   });
   const conteudo = raiz.querySelector('#conteudo') as HTMLElement;
   const desenhar = () => {
-    (ROTAS[window.location.hash] ?? renderHoje)(conteudo, ctx);
+    const hash = window.location.hash;
+    (ROTAS[hash] ?? (hash.startsWith('#/planos/') ? renderPlanos : renderHoje))(conteudo, ctx);
     try { window.scrollTo(0, 0); } catch { /* ambiente sem rolagem */ }
   };
   if (ouvinte) window.removeEventListener('hashchange', ouvinte);

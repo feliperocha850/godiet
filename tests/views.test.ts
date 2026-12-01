@@ -192,7 +192,7 @@ describe('Menu inferior', () => {
     const a = el();
     await montar(a, { ctx, acesso: async () => 'ativo', login: { pedirCodigo: async () => ({ ok: true as const }), confirmarCodigo: async () => true } });
     const itens = [...a.querySelectorAll('nav.inferior > *')];
-    expect(itens.map((i) => i.textContent!.trim())).toEqual(['Hoje', 'Cardápio', 'Compras', 'Check-in', 'Aulas', 'Sair']);
+    expect(itens.map((i) => i.textContent!.trim())).toEqual(['Hoje', 'Cardápio', 'Compras', 'Check-in', 'Planos', 'Aulas', 'Sair']);
     for (const i of itens) expect(i.querySelector('svg[aria-hidden="true"]')).not.toBeNull();
   });
 });

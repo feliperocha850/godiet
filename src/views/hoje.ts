@@ -3,6 +3,7 @@ import { iconeRefeicao } from './icones';
 import { proximaRefeicao } from '../domain/agenda';
 import { computeStreak, diaAnterior, diaLocal, resultadoDoDia } from '../domain/streak';
 import { reflexaoDoDia } from '../domain/messages';
+import { estadoDoPlano } from '../domain/planos';
 import { esc, htmlMensagem, sortear } from './util';
 
 export function renderHoje(el: HTMLElement, ctx: Contexto): void {
@@ -39,11 +40,20 @@ export function renderHoje(el: HTMLElement, ctx: Contexto): void {
         <blockquote>${esc(refl.texto ?? '')}<cite> — ${esc(refl.referencia ?? '')}</cite></blockquote></div>`
     : '';
 
+  const emAndamento = ctx.planos.find((p) => {
+    const e = estadoDoPlano(p, ctx.progressoPlanos.get(), hoje);
+    return e.tipo === 'disponivel' || e.tipo === 'aguardando';
+  });
+  const devocional = emAndamento
+    ? `<div class="cartao" data-testid="plano-em-andamento"><h2>Seu plano de devocional</h2><p>${esc(emAndamento.titulo)}</p><a class="botao" href="#/planos/${encodeURIComponent(emAndamento.id)}">Continuar</a></div>`
+    : `<div class="cartao"><h2>Planos de devocional</h2><p>Sete dias para cada tema, como quando a fome irrita ou o impulso fala mais alto.</p><a class="botao" href="#/planos">Ver planos</a></div>`;
+
   el.innerHTML = `
     <h1>Hoje</h1>
     ${palavra}
     ${incentivo}
     ${refeicao}
+    ${devocional}
     <div class="cartao"><p data-testid="sequencia"><strong>${sequencia}</strong> ${sequencia === 1 ? 'dia seguido' : 'dias seguidos'} de check-in</p>
     <a class="botao" href="#/checkin">Fazer check-in</a></div>`;
 }

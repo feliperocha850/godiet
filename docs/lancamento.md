@@ -42,3 +42,11 @@ Para trocar ou adicionar um PDF:
 
 ## 6. Versículos e licença
 Texto da Bíblia Livre (BLIVRE, 2018, CC BY 4.0), com crédito em cada versículo e na tela de privacidade. A NAA é da Sociedade Bíblica do Brasil e só pode entrar com autorização dela.
+
+
+## 7. Planos de devocional (novo)
+
+- Aba **Planos** no app: 3 planos de 7 dias ("Quando eu como no impulso", "Disciplina e constância", "Quando a fome me irrita"). Cada dia tem leitura (Bíblia Livre 2018, CC BY 4.0, com crédito), reflexão, oração e uma prática ligada à comida. Um dia novo por dia do calendário; faltar um dia não perde o progresso.
+- **Rascunho:** os textos (`src/data/planos.json`, campo `verificado: false`) precisam da sua revisão antes de divulgar. Reflexões, orações e práticas são texto original; as leituras vêm do corpus BLIVRE 2018.
+- O progresso fica **só no aparelho** (não sincroniza). Em celular novo, recomeça.
+- Próximos temas, depois da sua revisão: ansiedade/comida emocional, gratidão pela mesa, recomeço.
