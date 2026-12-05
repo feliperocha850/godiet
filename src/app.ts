@@ -11,6 +11,7 @@ import { renderPrivacidade } from './views/privacidade';
 import { renderAdmin } from './views/admin';
 import { renderPlanos } from './views/planos';
 import { renderMais, ROTAS_MAIS } from './views/mais';
+import { renderMetricas } from './views/metricas';
 import { topoHtml } from './views/util';
 
 export interface DepsApp {
@@ -30,6 +31,7 @@ const ROTAS: Record<string, (el: HTMLElement, ctx: Contexto) => void> = {
   '#/compras': renderCompras,
   '#/checkin': renderCheckin,
   '#/planos': renderPlanos,
+  '#/metricas': renderMetricas,
   '#/aulas': renderAulas,
   '#/calculadora': renderCalculadora,
   '#/privacidade': (el) => renderPrivacidade(el),

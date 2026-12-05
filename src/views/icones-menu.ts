@@ -17,6 +17,8 @@ export const ICONES_MENU = {
   aulas: svg('<rect x="3" y="4.5" width="18" height="12.5" rx="2.5"/><path d="m10.3 8.3 4.2 2.45-4.2 2.45z" fill="currentColor"/><path d="M8 20.5h8"/>'),
   /** Mais: três listras */
   mais: svg('<path d="M4.5 7h15M4.5 12h15M4.5 17h15"/>'),
+  /** Métricas: gráfico de linha */
+  metricas: svg('<path d="M4 4.5v15h16"/><path d="m7.5 14.5 3.5-4 3 2.5 4-6"/>'),
   /** Calculadora */
   calculadora: svg('<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/>'),
   /** Privacidade: escudo */

@@ -3,12 +3,13 @@ import { ICONES_MENU } from './icones-menu';
 type Item = { href: string; icone: string; titulo: string; detalhe: string };
 
 /** Rotas que moram dentro de "Mais" (acendem o botão Mais no menu). */
-export const ROTAS_MAIS = ['#/mais', '#/checkin', '#/calculadora', '#/aulas', '#/privacidade'];
+export const ROTAS_MAIS = ['#/mais', '#/metricas', '#/checkin', '#/calculadora', '#/aulas', '#/privacidade'];
 
 const GRUPOS: { titulo: string; itens: Item[] }[] = [
   {
     titulo: 'Acompanhamento',
     itens: [
+      { href: '#/metricas', icone: ICONES_MENU.metricas, titulo: 'Métricas', detalhe: 'Registre seu peso e veja a evolução' },
       { href: '#/checkin', icone: ICONES_MENU.checkin, titulo: 'Check-in', detalhe: 'Como foi seu dia' },
       { href: '#/calculadora', icone: ICONES_MENU.calculadora, titulo: 'Calculadora calórica', detalhe: 'Descubra sua faixa de calorias' },
     ],

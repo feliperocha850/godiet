@@ -103,3 +103,10 @@ nav.inferior a[aria-current=page] { color: var(--destaque); }
 .texto-mais { display: flex; flex-direction: column; }
 .texto-mais small { font-weight: 400; color: var(--texto); opacity: .7; }
 .grupo-mais h2 { font-size: .85rem; text-transform: uppercase; letter-spacing: .04em; opacity: .7; margin: 1rem 0 .4rem; }
+
+/* Métricas */
+.grafico-peso { display: block; width: 100%; height: auto; margin-top: .6rem; color: var(--verde-escuro); }
+.historico-peso { list-style: none; margin: 0; padding: 0; }
+.historico-peso li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .6rem 0; }
+.historico-peso li + li { border-top: 1px solid var(--verde-claro); }
+.historico-peso .apagar { background: none; border: 0; font: inherit; font-size: .85rem; color: var(--texto); opacity: .7; text-decoration: underline; cursor: pointer; padding: .4rem; }
