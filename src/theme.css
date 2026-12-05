@@ -110,3 +110,7 @@ nav.inferior a[aria-current=page] { color: var(--destaque); }
 .historico-peso li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .6rem 0; }
 .historico-peso li + li { border-top: 1px solid var(--verde-claro); }
 .historico-peso .apagar { background: none; border: 0; font: inherit; font-size: .85rem; color: var(--texto); opacity: .7; text-decoration: underline; cursor: pointer; padding: .4rem; }
+
+.abas-metricas { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 1rem; }
+.abas-metricas button { padding: .45rem .9rem; border-radius: 999px; border: 1px solid var(--verde-medio); background: var(--branco); color: var(--verde-escuro); font: inherit; font-size: .9rem; cursor: pointer; }
+.abas-metricas button[aria-pressed=true] { background: var(--verde-escuro); color: var(--branco); border-color: var(--verde-escuro); }

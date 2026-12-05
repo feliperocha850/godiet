@@ -9,7 +9,7 @@ const GRUPOS: { titulo: string; itens: Item[] }[] = [
   {
     titulo: 'Acompanhamento',
     itens: [
-      { href: '#/metricas', icone: ICONES_MENU.metricas, titulo: 'Métricas', detalhe: 'Registre seu peso e veja a evolução' },
+      { href: '#/metricas', icone: ICONES_MENU.metricas, titulo: 'Métricas', detalhe: 'Peso e medidas: veja sua evolução' },
       { href: '#/checkin', icone: ICONES_MENU.checkin, titulo: 'Check-in', detalhe: 'Como foi seu dia' },
       { href: '#/calculadora', icone: ICONES_MENU.calculadora, titulo: 'Calculadora calórica', detalhe: 'Descubra sua faixa de calorias' },
     ],

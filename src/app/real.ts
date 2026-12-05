@@ -8,7 +8,7 @@ import incentivos from '../data/incentivos.json';
 import reflexoes from '../data/reflexoes.json';
 import planos from '../data/planos.json';
 import type { Plano, Progresso } from '../domain/planos';
-import type { Pesagem } from '../domain/metricas';
+import type { Registro, TipoMetrica } from '../domain/metricas';
 
 const modulos = import.meta.glob('../data/cardapios/*.json', { eager: true, import: 'default' }) as Record<string, Cardapio>;
 
@@ -18,7 +18,7 @@ const chave = (k: string) => (usuario ? `${k}:${usuario}` : k);
 /** Apaga do aparelho os dados locais da conta (as marcações ainda não enviadas ficam guardadas para quando ela voltar). */
 export function limparDadosLocais(): void {
   try {
-    for (const k of ['prefs', 'checkins-cache', 'planos-progresso', 'pesos']) localStorage.removeItem(chave(k));
+    for (const k of ['prefs', 'checkins-cache', 'planos-progresso', 'metricas', 'pesos']) localStorage.removeItem(chave(k));
     for (const k of Object.keys(localStorage)) if (k.startsWith(chave('mem:'))) localStorage.removeItem(k);
   } catch { /* armazenamento indisponível */ }
 }
@@ -49,7 +49,10 @@ export async function criarContextoReal(): Promise<Contexto> {
   definirUsuario(usuario || undefined);
   let prefs: Preferencias = { ...PREFS_VAZIAS, ...lerJson<Partial<Preferencias>>('prefs', {}) };
   let progressoPlanos = lerJson<Progresso>('planos-progresso', {});
-  let pesos = lerJson<Pesagem[]>('pesos', []);
+  const metricas = lerJson<Partial<Record<TipoMetrica, Registro[]>>>('metricas', {});
+  // Registros de peso da primeira versão (guardavam "kg"): passam para o formato novo.
+  const antigos = lerJson<{ dia: string; kg: number }[]>('pesos', []);
+  if (antigos.length && !metricas.peso) metricas.peso = antigos.map((a) => ({ dia: a.dia, valor: a.kg }));
   const checkins = new Map<string, CheckIn>(lerJson<CheckIn[]>('checkins-cache', []).map((c) => [c.dia, c]));
 
   try {
@@ -76,7 +79,7 @@ export async function criarContextoReal(): Promise<Contexto> {
     reflexoes: reflexoes as Mensagem[],
     planos: planos as Plano[],
     progressoPlanos: { get: () => progressoPlanos, set(p) { progressoPlanos = p; gravar('planos-progresso', p); } },
-    pesos: { todos: () => pesos, set(l) { pesos = l; gravar('pesos', l); } },
+    metricas: { todos: (t) => metricas[t] ?? [], set(t, l) { metricas[t] = l; gravar('metricas', metricas); } },
     prefs: {
       get: () => prefs,
       set(p) {

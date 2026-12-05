@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import type { Cardapio, CheckIn, Mensagem } from '../../src/domain/types';
 import type { Plano, Progresso } from '../../src/domain/planos';
-import type { Pesagem } from '../../src/domain/metricas';
+import type { Registro, TipoMetrica } from '../../src/domain/metricas';
 import { PREFS_VAZIAS, type Contexto, type Preferencias } from '../../src/app/contexto';
 
 export const cardapio = (k: number): Cardapio => JSON.parse(readFileSync(`src/data/cardapios/${k}.json`, 'utf8'));
@@ -12,7 +12,7 @@ export function criarCtx(opcoes: { agora?: string; prefs?: Partial<Preferencias>
   const checkins = new Map((opcoes.checkins ?? []).map((c) => [c.dia, c]));
   const memoria = new Map<string, string>();
   let progressoPlanos: Progresso = {};
-  let pesos: Pesagem[] = [];
+  const metricas: Partial<Record<TipoMetrica, Registro[]>> = {};
   const salvos: CheckIn[] = [];
   const ctx: Contexto = {
     cardapios: Object.fromEntries([1100, 1400, 2200].map((k) => [k, cardapio(k)])),
@@ -21,7 +21,7 @@ export function criarCtx(opcoes: { agora?: string; prefs?: Partial<Preferencias>
     reflexoes: ler('reflexoes'),
     planos: JSON.parse(readFileSync('src/data/planos.json', 'utf8')) as Plano[],
     progressoPlanos: { get: () => progressoPlanos, set: (p) => void (progressoPlanos = p) },
-    pesos: { todos: () => pesos, set: (l) => void (pesos = l) },
+    metricas: { todos: (t) => metricas[t] ?? [], set: (t, l) => void (metricas[t] = l) },
     prefs: { get: () => prefs, set: (p) => void (prefs = p) },
     checkins: {
       get: (d) => checkins.get(d) ?? null,
