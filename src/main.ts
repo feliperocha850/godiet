@@ -1,4 +1,11 @@
 import './theme.css';
+import '@fontsource/cormorant-garamond/latin-600.css';
+import '@fontsource/cormorant-garamond/latin-700.css';
+import '@fontsource/barlow-condensed/latin-600.css';
+import '@fontsource/barlow-condensed/latin-700.css';
+import '@fontsource/manrope/latin-500.css';
+import '@fontsource/manrope/latin-700.css';
+import '@fontsource/manrope/latin-800.css';
 import { montar, type DepsApp } from './app';
 import { criarContextoReal, limparDadosLocais } from './app/real';
 import { confirmarCodigo, estadoAcesso, pedirCodigo, sair } from './lib/auth';

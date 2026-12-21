@@ -6,6 +6,7 @@ export default defineConfig({
   plugins: [
     VitePWA({
       registerType: 'autoUpdate',
+      workbox: { globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2,webmanifest}'] },
       manifest: {
         name: 'GODIET',
         short_name: 'GODIET',

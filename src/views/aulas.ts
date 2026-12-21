@@ -49,12 +49,14 @@ export function renderAulas(el: HTMLElement, ctx: Contexto, abrir: (b: Bonus) =>
         <div class="destaque-capa" aria-hidden="true"></div>
         <div class="destaque-corpo">
           <span class="kicker">${kicker}</span>
-          <h2>${esc(alvo.titulo)}</h2>
+          <h2>${esc(alvo.titulo.replace(/^(Aula \d+: )/, ''))}</h2>
           <a class="botao ouro" href="#/aulas/${alvo.id}">${PLAY}<span>${botao}</span></a>
           <div class="progresso-curso" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${feitas}"><i style="width:${pct}%"></i></div>
           <small>${feitas} de ${total} aulas assistidas · ${pct}%</small>
         </div>
       </section>
+      <p class="secao-rotulo">Primeiro passo</p>
+      <div class="comece-aqui" data-testid="comece-aqui-aula"><ul class="aulas-lista" style="padding:0">${linha(c.comeceAqui, 1).replace('Aula 1', 'Comece aqui')}</ul></div>
       <p class="secao-rotulo">Módulos</p>
       ${c.modulos.map((m) => {
         const ok = m.aulas.filter((a) => vistas.includes(a.id)).length;
@@ -63,9 +65,6 @@ export function renderAulas(el: HTMLElement, ctx: Contexto, abrir: (b: Bonus) =>
             <span class="modulo-info"><strong>${esc(m.titulo)}</strong><small>${m.aulas.length} aulas · ${minutosTotal(m.aulas)} min${ok ? ` · ${ok}/${m.aulas.length} assistidas` : ''}</small></span><span class="seta" aria-hidden="true"></span></summary>
           <ul class="aulas-lista">${m.aulas.map((a, i) => linha(a, i + 1)).join('')}</ul></details>`;
       }).join('')}
-      <details class="modulo">
-        <summary><span class="modulo-num">★</span><span class="modulo-info"><strong>Comece aqui</strong><small>Passo a passo do curso e do app · ${c.comeceAqui.dur} min</small></span><span class="seta" aria-hidden="true"></span></summary>
-        <ul class="aulas-lista">${linha(c.comeceAqui, 1).replace(/Aula 1/, 'Introdução')}</ul></details>
       <p class="secao-rotulo">Materiais bônus</p>
       <div role="alert" hidden></div>
       ${BONUS.map((b) => `<div class="bonus-card"><span class="bonus-icone">${PDF}</span>
