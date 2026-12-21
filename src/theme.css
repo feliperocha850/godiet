@@ -190,3 +190,33 @@ details.modulo[open] .seta { transform: rotate(-135deg); }
 .comece-aqui { margin: 1rem 0 0; padding: .6rem .7rem; background: var(--painel); border: 1px solid rgba(227, 185, 90, .35); border-radius: 16px; }
 .comece-aqui .aula-linha { padding: .3rem; }
 .comece-aqui .aula-texto small:first-child { font-size: .9rem; }
+
+/* ===== Ícones premium: selos de vidro com reflexo (tema claro) ===== */
+nav.inferior a svg.icone-menu,
+.lista-mais svg.icone-menu {
+  --vidro: radial-gradient(120% 90% at 18% 0%, rgba(255, 255, 255, .95), rgba(255, 255, 255, 0) 52%), linear-gradient(115deg, rgba(255, 255, 255, 0) 38%, rgba(255, 255, 255, .8) 47%, rgba(255, 255, 255, 0) 56%), linear-gradient(180deg, #ffffff 0%, #e4f4ea 52%, #c9e6d4 100%);
+  box-sizing: border-box; flex: none;
+  width: 2.6rem; height: 2.6rem; padding: .5rem;
+  border-radius: 13px;
+  background: var(--vidro);
+  border: 1px solid rgba(46, 125, 79, .38);
+  color: var(--verde-escuro);
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .98), inset 0 -7px 12px rgba(31, 90, 58, .12), 0 5px 12px rgba(31, 90, 58, .2);
+  filter: drop-shadow(0 .5px 0 rgba(255, 255, 255, .8));
+}
+nav.inferior a[aria-current=page] svg.icone-menu {
+  background: radial-gradient(120% 90% at 18% 0%, rgba(255, 255, 255, .98), rgba(255, 255, 255, 0) 50%), linear-gradient(115deg, rgba(255, 255, 255, 0) 36%, rgba(255, 255, 255, .85) 46%, rgba(255, 255, 255, 0) 56%), linear-gradient(180deg, #fff6d6 0%, #f1d98a 55%, #d9b04a 100%);
+  border-color: rgba(184, 137, 44, .75);
+  color: #5a3f08;
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .98), inset 0 -7px 12px rgba(138, 90, 0, .18), 0 6px 16px rgba(217, 176, 74, .5);
+}
+nav.inferior a { display: flex; flex-direction: column; align-items: center; gap: .15rem; }
+nav.inferior { padding: .45rem .2rem .55rem; }
+.lista-mais a, .lista-mais button { gap: 1rem; }
+/* na área escura do curso o selo vira vidro escuro com brilho dourado */
+body.modo-curso nav.inferior a svg.icone-menu {
+  background: radial-gradient(120% 90% at 18% 0%, rgba(255, 255, 255, .22), rgba(255, 255, 255, 0) 52%), linear-gradient(115deg, rgba(255, 255, 255, 0) 38%, rgba(255, 255, 255, .16) 47%, rgba(255, 255, 255, 0) 56%), linear-gradient(180deg, #1b2a21 0%, #0f1a14 100%);
+  border-color: rgba(147, 170, 155, .35); color: var(--suave);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 5px 12px rgba(0, 0, 0, .5);
+}
+body.modo-curso nav.inferior a[aria-current=page] svg.icone-menu { color: var(--noite); border-color: rgba(243, 217, 141, .9); background: radial-gradient(120% 90% at 18% 0%, rgba(255, 255, 255, .9), rgba(255, 255, 255, 0) 50%), linear-gradient(180deg, #f3d98d 0%, #e3b95a 55%, #b8892c 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 6px 16px rgba(227, 185, 90, .45); }
