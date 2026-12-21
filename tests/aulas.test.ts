@@ -55,11 +55,11 @@ describe('domínio das aulas', () => {
 });
 
 describe('telas de aulas', () => {
-  it('lista: Comece aqui, 6 módulos e 25 aulas com link para o player', () => {
+  it('lista: 6 módulos + Comece aqui e 25 aulas com link para o player', () => {
     const { ctx } = criarCtx();
     const e = el();
     renderAulas(e, ctx);
-    expect(e.querySelectorAll('details.modulo')).toHaveLength(6);
+    expect(e.querySelectorAll('details.modulo')).toHaveLength(7); // 6 módulos + Comece aqui
     expect(e.querySelectorAll('a[href^="#/aulas/"]').length).toBeGreaterThanOrEqual(26);
     expect(e.textContent).toContain('0 de 25 aulas assistidas');
     expect(e.querySelector('[data-testid=comece-aqui] a.botao')!.getAttribute('href')).toBe(`#/aulas/${curso.comeceAqui.id}`);

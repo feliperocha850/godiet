@@ -1,6 +1,6 @@
-export type Aula = { id: string; titulo: string };
+export type Aula = { id: string; titulo: string; dur: string };
 export type Modulo = { id: number; titulo: string; aulas: Aula[] };
-export type Curso = { comeceAqui: Aula; modulos: Modulo[] };
+export type Curso = { titulo: string; comeceAqui: Aula; modulos: Modulo[] };
 
 /** Todas as aulas na ordem do curso: "Comece aqui" primeiro, depois os módulos. */
 export function sequencia(curso: Curso): Aula[] {
@@ -44,3 +44,16 @@ export function alternarAssistida(m: Memoria, id: string): string[] {
 export function proximaNaoAssistida(curso: Curso, assistidas: string[]): Aula | null {
   return sequencia(curso).find((a) => !assistidas.includes(a.id)) ?? null;
 }
+
+/** "9:17" → 557 segundos. */
+const segundos = (dur: string) => dur.split(':').reduce((t, n) => t * 60 + Number(n), 0);
+
+/** Soma das durações em minutos, arredondada ("38 min"). */
+export function minutosTotal(aulas: Aula[]): number {
+  return Math.round(aulas.reduce((t, a) => t + segundos(a.dur), 0) / 60);
+}
+
+export const miniatura = (id: string): string => {
+  if (!/^[\w-]{11}$/.test(id)) throw new Error('id de vídeo inválido');
+  return `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+};

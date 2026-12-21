@@ -1,42 +1,171 @@
 {
-  "comeceAqui": { "id": "XkIQQU1Zvwo", "titulo": "Comece aqui: passo a passo do app GODIET" },
+  "comeceAqui": {
+    "id": "XkIQQU1Zvwo",
+    "titulo": "Comece aqui: passo a passo do app GODIET",
+    "dur": "7:50"
+  },
   "modulos": [
-    { "id": 1, "titulo": "Seu corpo não é só seu", "aulas": [
-      { "id": "QEuw-MUraKE", "titulo": "Abertura: introdução ao módulo 1" },
-      { "id": "1eHWIrvESSY", "titulo": "Aula 2: Vaidade x autocuidado" },
-      { "id": "9YHeV7PuOwc", "titulo": "Aula 3: Deus não te chamou para viver no automático" },
-      { "id": "701pXLKxAjQ", "titulo": "Aula 4: Nem tudo é o demônio na sua vida" }
-    ] },
-    { "id": 2, "titulo": "Comida não é só sobre comer", "aulas": [
-      { "id": "26852T8svVo", "titulo": "Aula 1: 9 conceitos sobre alimentação, parte 1" },
-      { "id": "r8nod-KZQxw", "titulo": "Aula 2: 9 conceitos sobre alimentação, parte 2" },
-      { "id": "JiOLqOihzeo", "titulo": "Aula 3: A escolha" },
-      { "id": "3t37s0HmCW8", "titulo": "Aula 4: Congelamento de alimentos" }
-    ] },
-    { "id": 3, "titulo": "Jejum espiritual x jejum físico", "aulas": [
-      { "id": "A2XbN3NX-Hk", "titulo": "Aula 1: Jejum espiritual x jejum físico" },
-      { "id": "iypSmSJe1sA", "titulo": "Aula 2: O jejum intermitente é superior para a saúde?" },
-      { "id": "RlyDc61a5XE", "titulo": "Aula 3: Quem não deve fazer jejum" }
-    ] },
-    { "id": 4, "titulo": "Estilo de vida que agrada a Deus", "aulas": [
-      { "id": "vCeE1I_eX6g", "titulo": "Aula 1: Deus odeia correria" },
-      { "id": "uNWLFS-eiLE", "titulo": "Aula 2: Rotina e organização alimentar" },
-      { "id": "DDg50iuuivs", "titulo": "Aula 3: Esgotamento físico e mental" },
-      { "id": "v5o94PcAqvk", "titulo": "Aula 4: Fome física e emocional" },
-      { "id": "OXZ0eDKsaJM", "titulo": "Aula 5: Nutrição e saúde mental" }
-    ] },
-    { "id": 5, "titulo": "Sono e descanso de qualidade", "aulas": [
-      { "id": "bsBT_6I2HBE", "titulo": "Aula 1: Ciclo circadiano" },
-      { "id": "5TvDvOrHFzY", "titulo": "Aula 2: Higiene do sono" },
-      { "id": "Po3cggr5M3w", "titulo": "Aula 3: Remédios para o sono" }
-    ] },
-    { "id": 6, "titulo": "Saúde e energia máxima", "aulas": [
-      { "id": "wa0n_wqYqTI", "titulo": "Aula 1: Tudo sobre hormônios" },
-      { "id": "e_yq9-Uztcc", "titulo": "Aula 2: 7 pilares da alimentação que agradam a Deus" },
-      { "id": "eAozL5IoH2s", "titulo": "Aula 3: Hidratação" },
-      { "id": "6p3CKLCXrc8", "titulo": "Aula 4: Quantas refeições fazer no dia?" },
-      { "id": "MQbXHqtgPg8", "titulo": "Aula 5: Calculando seu gasto calórico" },
-      { "id": "8aHZX3U4SmQ", "titulo": "Aula 6: Suplementação" }
-    ] }
-  ]
+    {
+      "id": 1,
+      "titulo": "Seu corpo não é só seu",
+      "aulas": [
+        {
+          "id": "QEuw-MUraKE",
+          "titulo": "Abertura: introdução ao módulo 1",
+          "dur": "9:17"
+        },
+        {
+          "id": "1eHWIrvESSY",
+          "titulo": "Aula 2: Vaidade x autocuidado",
+          "dur": "5:42"
+        },
+        {
+          "id": "9YHeV7PuOwc",
+          "titulo": "Aula 3: Deus não te chamou para viver no automático",
+          "dur": "7:17"
+        },
+        {
+          "id": "701pXLKxAjQ",
+          "titulo": "Aula 4: Nem tudo é o demônio na sua vida",
+          "dur": "11:20"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "titulo": "Comida não é só sobre comer",
+      "aulas": [
+        {
+          "id": "26852T8svVo",
+          "titulo": "Aula 1: 9 conceitos sobre alimentação, parte 1",
+          "dur": "7:38"
+        },
+        {
+          "id": "r8nod-KZQxw",
+          "titulo": "Aula 2: 9 conceitos sobre alimentação, parte 2",
+          "dur": "8:39"
+        },
+        {
+          "id": "JiOLqOihzeo",
+          "titulo": "Aula 3: A escolha",
+          "dur": "10:15"
+        },
+        {
+          "id": "3t37s0HmCW8",
+          "titulo": "Aula 4: Congelamento de alimentos",
+          "dur": "7:11"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "titulo": "Jejum espiritual x jejum físico",
+      "aulas": [
+        {
+          "id": "A2XbN3NX-Hk",
+          "titulo": "Aula 1: Jejum espiritual x jejum físico",
+          "dur": "8:43"
+        },
+        {
+          "id": "iypSmSJe1sA",
+          "titulo": "Aula 2: O jejum intermitente é superior para a saúde?",
+          "dur": "6:50"
+        },
+        {
+          "id": "RlyDc61a5XE",
+          "titulo": "Aula 3: Quem não deve fazer jejum",
+          "dur": "10:22"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "titulo": "Estilo de vida que agrada a Deus",
+      "aulas": [
+        {
+          "id": "vCeE1I_eX6g",
+          "titulo": "Aula 1: Deus odeia correria",
+          "dur": "9:48"
+        },
+        {
+          "id": "uNWLFS-eiLE",
+          "titulo": "Aula 2: Rotina e organização alimentar",
+          "dur": "9:02"
+        },
+        {
+          "id": "DDg50iuuivs",
+          "titulo": "Aula 3: Esgotamento físico e mental",
+          "dur": "9:25"
+        },
+        {
+          "id": "v5o94PcAqvk",
+          "titulo": "Aula 4: Fome física e emocional",
+          "dur": "8:35"
+        },
+        {
+          "id": "OXZ0eDKsaJM",
+          "titulo": "Aula 5: Nutrição e saúde mental",
+          "dur": "10:41"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "titulo": "Sono e descanso de qualidade",
+      "aulas": [
+        {
+          "id": "bsBT_6I2HBE",
+          "titulo": "Aula 1: Ciclo circadiano",
+          "dur": "9:22"
+        },
+        {
+          "id": "5TvDvOrHFzY",
+          "titulo": "Aula 2: Higiene do sono",
+          "dur": "10:04"
+        },
+        {
+          "id": "Po3cggr5M3w",
+          "titulo": "Aula 3: Remédios para o sono",
+          "dur": "10:52"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "titulo": "Saúde e energia máxima",
+      "aulas": [
+        {
+          "id": "wa0n_wqYqTI",
+          "titulo": "Aula 1: Tudo sobre hormônios",
+          "dur": "9:00"
+        },
+        {
+          "id": "e_yq9-Uztcc",
+          "titulo": "Aula 2: 7 pilares da alimentação que agradam a Deus",
+          "dur": "12:31"
+        },
+        {
+          "id": "eAozL5IoH2s",
+          "titulo": "Aula 3: Hidratação",
+          "dur": "7:19"
+        },
+        {
+          "id": "6p3CKLCXrc8",
+          "titulo": "Aula 4: Quantas refeições fazer no dia?",
+          "dur": "8:51"
+        },
+        {
+          "id": "MQbXHqtgPg8",
+          "titulo": "Aula 5: Calculando seu gasto calórico",
+          "dur": "12:58"
+        },
+        {
+          "id": "8aHZX3U4SmQ",
+          "titulo": "Aula 6: Suplementação",
+          "dur": "10:06"
+        }
+      ]
+    }
+  ],
+  "titulo": "Códigos do Emagrecimento e Saúde"
 }

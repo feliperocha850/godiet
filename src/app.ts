@@ -52,6 +52,7 @@ function marcarAtivo(raiz: HTMLElement, hash: string): void {
 let ouvinte: (() => void) | null = null;
 
 export async function montar(raiz: HTMLElement, deps: DepsApp): Promise<void> {
+  document.body.classList.remove('modo-curso');
   const acesso = await deps.acesso();
   if (acesso !== 'ativo') {
     renderLogin(raiz, deps.login, () => void montar(raiz, deps));
@@ -79,6 +80,7 @@ export async function montar(raiz: HTMLElement, deps: DepsApp): Promise<void> {
     if (hash === '#/mais') renderMais(conteudo, () => void sair());
     else (ROTAS[hash] ?? (hash.startsWith('#/planos/') ? renderPlanos : hash.startsWith('#/aulas/') ? renderAula : renderHoje))(conteudo, ctx);
     marcarAtivo(raiz, hash);
+    document.body.classList.toggle('modo-curso', hash.startsWith('#/aulas'));
     try { window.scrollTo(0, 0); } catch { /* ambiente sem rolagem */ }
   };
   if (ouvinte) window.removeEventListener('hashchange', ouvinte);
