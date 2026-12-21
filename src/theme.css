@@ -220,3 +220,55 @@ body.modo-curso nav.inferior a svg.icone-menu {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 5px 12px rgba(0, 0, 0, .5);
 }
 body.modo-curso nav.inferior a[aria-current=page] svg.icone-menu { color: var(--noite); border-color: rgba(243, 217, 141, .9); background: radial-gradient(120% 90% at 18% 0%, rgba(255, 255, 255, .9), rgba(255, 255, 255, 0) 50%), linear-gradient(180deg, #f3d98d 0%, #e3b95a 55%, #b8892c 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 6px 16px rgba(227, 185, 90, .45); }
+
+/* ===== Acabamento de vidro no tema claro: cartões, botões, barra e selos ===== */
+body:not(.modo-curso) .cartao {
+  background: radial-gradient(120% 70% at 12% 0%, rgba(255, 255, 255, .95), rgba(255, 255, 255, 0) 55%), linear-gradient(180deg, #ffffff 0%, #f3faf5 100%);
+  border: 1px solid rgba(46, 125, 79, .28);
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .98), inset 0 -10px 18px rgba(31, 90, 58, .05), 0 8px 22px rgba(31, 90, 58, .12);
+}
+body:not(.modo-curso) .cartao.reflexao, body:not(.modo-curso) .reflexao {
+  background: radial-gradient(120% 70% at 12% 0%, rgba(255, 255, 255, .8), rgba(255, 255, 255, 0) 55%), linear-gradient(180deg, #eef8f0 0%, #dcefe2 100%);
+}
+body:not(.modo-curso) blockquote {
+  background: radial-gradient(120% 90% at 10% 0%, rgba(255, 255, 255, .75), rgba(255, 255, 255, 0) 60%), linear-gradient(180deg, #edf7ef 0%, #dcefe2 100%);
+  border-left: 4px solid var(--destaque);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 2px 8px rgba(31, 90, 58, .08);
+}
+body:not(.modo-curso) .botao {
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0) 34%, rgba(255, 255, 255, .28) 46%, rgba(255, 255, 255, 0) 58%), linear-gradient(180deg, rgba(255, 255, 255, .34) 0%, rgba(255, 255, 255, 0) 52%), linear-gradient(180deg, #3f9a66 0%, #2e7d4f 52%, #1f5a3a 100%);
+  border: 1px solid rgba(15, 60, 38, .55);
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .5), inset 0 -4px 8px rgba(0, 0, 0, .14), 0 7px 16px rgba(31, 90, 58, .32);
+  text-shadow: 0 1px 1px rgba(0, 0, 0, .25);
+}
+body:not(.modo-curso) .botao.secundario {
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0) 34%, rgba(255, 255, 255, .75) 46%, rgba(255, 255, 255, 0) 58%), linear-gradient(180deg, #ffffff 0%, #e6f3ea 60%, #cfe8d8 100%);
+  border: 1px solid rgba(46, 125, 79, .4);
+  color: var(--verde-escuro);
+  text-shadow: none;
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .98), inset 0 -5px 9px rgba(31, 90, 58, .1), 0 5px 12px rgba(31, 90, 58, .14);
+}
+body:not(.modo-curso) .botao:active { transform: translateY(1px); }
+body:not(.modo-curso) .lista-mais {
+  background: radial-gradient(120% 60% at 12% 0%, rgba(255, 255, 255, .95), rgba(255, 255, 255, 0) 55%), linear-gradient(180deg, #ffffff 0%, #f3faf5 100%);
+  border: 1px solid rgba(46, 125, 79, .28);
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .98), 0 8px 22px rgba(31, 90, 58, .12);
+}
+body:not(.modo-curso) .topo {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .55) 0%, rgba(255, 255, 255, 0) 100%), var(--fundo);
+  box-shadow: 0 6px 16px rgba(31, 90, 58, .1);
+}
+body:not(.modo-curso) nav.inferior {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .96) 0%, rgba(236, 247, 240, .96) 100%);
+  border-top: 1px solid rgba(46, 125, 79, .3);
+  box-shadow: 0 -8px 22px rgba(31, 90, 58, .14), inset 0 1.5px 0 #fff;
+  backdrop-filter: blur(10px);
+}
+body:not(.modo-curso) .icone-refeicao {
+  box-sizing: border-box; padding: 5px; border-radius: 14px;
+  background: radial-gradient(120% 90% at 18% 0%, rgba(255, 255, 255, .95), rgba(255, 255, 255, 0) 52%), linear-gradient(115deg, rgba(255, 255, 255, 0) 38%, rgba(255, 255, 255, .7) 47%, rgba(255, 255, 255, 0) 56%), linear-gradient(180deg, #ffffff 0%, #e4f4ea 100%);
+  border: 1px solid rgba(46, 125, 79, .3);
+  box-shadow: inset 0 1.5px 0 #fff, inset 0 -6px 10px rgba(31, 90, 58, .1), 0 5px 12px rgba(31, 90, 58, .18);
+}
+body:not(.modo-curso) details summary { text-shadow: 0 1px 0 rgba(255, 255, 255, .8); }
+body:not(.modo-curso) progress { filter: drop-shadow(0 1px 2px rgba(31, 90, 58, .25)); }
