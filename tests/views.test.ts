@@ -250,6 +250,21 @@ describe('Calculadora de gasto calórico', () => {
   });
 });
 
+describe('Cardápio — visual', () => {
+  it('mostra a capa com o resumo do dia, refeições numeradas e linhas de itens com porção', () => {
+    const e = el();
+    const { ctx } = criarCtx({ prefs: { kcal: 1400 } });
+    renderCardapio(e, ctx);
+    const n = ctx.cardapios[1400].refeicoes.length;
+    expect(e.querySelector('.cardapio-capa h1')!.textContent).toBe('Cardápio de 1.400 kcal');
+    expect(e.querySelector('.cardapio-capa p')!.textContent).toContain(`${n} refeições`);
+    expect([...e.querySelectorAll('.ref-num')].map((x) => x.textContent)).toEqual(Array.from({ length: n }, (_, i) => String(i + 1).padStart(2, '0')));
+    expect(e.querySelectorAll('.refeicao .ref-hora').length).toBe(n);
+    expect(e.querySelector('.item .linha .nome')!.textContent).toBeTruthy();
+    expect(e.querySelector('.item .linha .porcao')!.textContent).toBeTruthy();
+  });
+});
+
 describe('Ícones das refeições', () => {
   it('cada refeição do cardápio tem um ícone', () => {
     const e = el();
