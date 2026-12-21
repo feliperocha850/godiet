@@ -272,3 +272,12 @@ body:not(.modo-curso) .icone-refeicao {
 }
 body:not(.modo-curso) details summary { text-shadow: 0 1px 0 rgba(255, 255, 255, .8); }
 body:not(.modo-curso) progress { filter: drop-shadow(0 1px 2px rgba(31, 90, 58, .25)); }
+
+/* Padronização tipográfica da área do curso: títulos em Cormorant, rótulos em Barlow Condensed, texto em Manrope */
+.modulo-info strong { font-family: var(--f-titulo); font-size: 1.3rem; line-height: 1.1; font-weight: 700; }
+.aula-texto strong { font-family: var(--f-titulo); font-size: 1.15rem; line-height: 1.12; font-weight: 700; }
+.bonus-texto h3 { font-family: var(--f-titulo); font-size: 1.2rem; line-height: 1.1; font-weight: 700; margin: 0 0 .2rem; }
+.modulo-info small, .aula-texto small.dur, .bonus-texto p { font-family: var(--f-texto); }
+.link-nav { font-family: var(--f-titulo); font-size: 1rem; font-weight: 700; }
+.destaque-corpo small, .voltar { font-family: var(--f-texto); }
+.curso-titulo, .aula-titulo, .destaque-corpo h2, .modulo-info strong, .aula-texto strong, .bonus-texto h3, .link-nav { font-variant-numeric: lining-nums; font-feature-settings: 'lnum' 1; }
