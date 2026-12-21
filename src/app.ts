@@ -7,6 +7,7 @@ import { renderCheckin } from './views/checkin';
 import { ICONES_MENU } from './views/icones-menu';
 import { renderCalculadora } from './views/calculadora';
 import { renderAulas } from './views/aulas';
+import { renderAula } from './views/aula';
 import { renderPrivacidade } from './views/privacidade';
 import { renderAdmin } from './views/admin';
 import { renderPlanos } from './views/planos';
@@ -41,7 +42,7 @@ const ROTAS: Record<string, (el: HTMLElement, ctx: Contexto) => void> = {
 /** Destaca no menu inferior a aba da tela atual (Mais cobre as telas que moram dentro dele). */
 function marcarAtivo(raiz: HTMLElement, hash: string): void {
   const h = hash || '#/';
-  const alvo = ROTAS_MAIS.includes(h) ? '#/mais' : h.startsWith('#/planos') ? '#/planos' : h === '#/' || h === '#/cardapio' || h === '#/compras' ? h : '#/';
+  const alvo = ROTAS_MAIS.includes(h) || h.startsWith('#/aulas/') ? '#/mais' : h.startsWith('#/planos') ? '#/planos' : h === '#/' || h === '#/cardapio' || h === '#/compras' ? h : '#/';
   raiz.querySelectorAll('nav.inferior a').forEach((a) => {
     if (a.getAttribute('href') === alvo) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
@@ -76,7 +77,7 @@ export async function montar(raiz: HTMLElement, deps: DepsApp): Promise<void> {
   const desenhar = () => {
     const hash = window.location.hash;
     if (hash === '#/mais') renderMais(conteudo, () => void sair());
-    else (ROTAS[hash] ?? (hash.startsWith('#/planos/') ? renderPlanos : renderHoje))(conteudo, ctx);
+    else (ROTAS[hash] ?? (hash.startsWith('#/planos/') ? renderPlanos : hash.startsWith('#/aulas/') ? renderAula : renderHoje))(conteudo, ctx);
     marcarAtivo(raiz, hash);
     try { window.scrollTo(0, 0); } catch { /* ambiente sem rolagem */ }
   };

@@ -278,11 +278,6 @@ describe('Check-in com acesso bloqueado', () => {
 });
 
 describe('Aulas e app', () => {
-  it('Aulas leva à área do aluno na Eduzz', () => {
-    const e = el();
-    renderAulas(e, criarCtx().ctx);
-    expect((e.querySelector('a.botao') as HTMLAnchorElement).href).toContain('exemplo.test/aulas');
-  });
   it('sem sessão mostra o login; com sessão mostra a tela Hoje', async () => {
     const { ctx } = criarCtx({ prefs: { kcal: 1100 } });
     const login = { pedirCodigo: async () => ({ ok: true as const }), confirmarCodigo: async () => true };

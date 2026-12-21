@@ -114,3 +114,11 @@ nav.inferior a[aria-current=page] { color: var(--destaque); }
 .abas-metricas { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 1rem; }
 .abas-metricas button { padding: .45rem .9rem; border-radius: 999px; border: 1px solid var(--verde-medio); background: var(--branco); color: var(--verde-escuro); font: inherit; font-size: .9rem; cursor: pointer; }
 .abas-metricas button[aria-pressed=true] { background: var(--verde-escuro); color: var(--branco); border-color: var(--verde-escuro); }
+
+/* Aulas */
+.video { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: var(--raio); overflow: hidden; margin: .5rem 0 1rem; }
+.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.navegacao-aulas { display: flex; justify-content: space-between; gap: .6rem; }
+details.modulo { margin: .6rem 0; }
+details.modulo summary { cursor: pointer; font-weight: 600; color: var(--verde-escuro); padding: .5rem 0; }
+.lista-mais a > span[aria-hidden] { width: 1.2rem; text-align: center; color: var(--verde-medio); }
