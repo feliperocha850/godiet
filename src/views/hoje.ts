@@ -1,5 +1,6 @@
 import type { Contexto } from '../app/contexto';
 import { iconeRefeicao } from './icones';
+import { iconeSecao } from './icones-secao';
 import { proximaRefeicao } from '../domain/agenda';
 import { computeStreak, diaAnterior, diaLocal, resultadoDoDia } from '../domain/streak';
 import { reflexaoDoDia } from '../domain/messages';
@@ -36,7 +37,7 @@ export function renderHoje(el: HTMLElement, ctx: Contexto): void {
 
   const refl = ctx.reflexoes.length ? reflexaoDoDia(ctx.reflexoes, hoje) : null;
   const palavra = refl
-    ? `<div class="cartao reflexao" data-testid="palavra-do-dia"><h2>Palavra do dia</h2>
+    ? `<div class="cartao reflexao" data-testid="palavra-do-dia"><h2 class="com-icone sec">${iconeSecao('palavra')}<span>Palavra do dia</span></h2>
         <blockquote>${esc(refl.texto ?? '')}<cite> — ${esc(refl.referencia ?? '')}</cite></blockquote></div>`
     : '';
 
@@ -45,8 +46,8 @@ export function renderHoje(el: HTMLElement, ctx: Contexto): void {
     return e.tipo === 'disponivel' || e.tipo === 'aguardando';
   });
   const devocional = emAndamento
-    ? `<div class="cartao" data-testid="plano-em-andamento"><h2>Seu plano de devocional</h2><p>${esc(emAndamento.titulo)}</p><a class="botao" href="#/planos/${encodeURIComponent(emAndamento.id)}">Continuar</a></div>`
-    : `<div class="cartao"><h2>Planos de devocional</h2><p>Sete dias para cada tema, como quando a fome irrita ou o impulso fala mais alto.</p><a class="botao" href="#/planos">Ver planos</a></div>`;
+    ? `<div class="cartao" data-testid="plano-em-andamento"><h2 class="com-icone sec">${iconeSecao('leitura')}<span>Seu plano de devocional</span></h2><p>${esc(emAndamento.titulo)}</p><a class="botao" href="#/planos/${encodeURIComponent(emAndamento.id)}">Continuar</a></div>`
+    : `<div class="cartao"><h2 class="com-icone sec">${iconeSecao('leitura')}<span>Planos de devocional</span></h2><p>Sete dias para cada tema, como quando a fome irrita ou o impulso fala mais alto.</p><a class="botao" href="#/planos">Ver planos</a></div>`;
 
   el.innerHTML = `
     <h1>Hoje</h1>

@@ -1,6 +1,7 @@
 import type { Contexto } from '../app/contexto';
 import { buildShoppingList } from '../domain/shopping';
 import { esc } from './util';
+import { iconeSecao } from './icones-secao';
 
 const NOMES_GRUPO: Record<string, string> = {
   carboidrato: 'Carboidratos', proteina: 'Proteínas', gordura: 'Gorduras boas', fruta: 'Frutas', vegetal: 'Vegetais e legumes', outro: 'Outros',
@@ -20,9 +21,9 @@ export function renderCompras(el: HTMLElement, ctx: Contexto): void {
 
   el.innerHTML = `
     <h1>Lista de compras</h1>
-    ${lista.map((g) => `<section class="cartao"><h2>${NOMES_GRUPO[g.grupo]}</h2><ul class="checklist">${g.itens
+    ${lista.map((g) => `<section class="cartao"><h2 class="com-icone sec">${iconeSecao(g.grupo)}<span>${NOMES_GRUPO[g.grupo]}</span></h2><ul class="checklist">${g.itens
       .map((n) => `<li data-nome="${esc(n)}"><label><input type="checkbox" data-marcar="${esc(n)}" ${marcados.includes(n) ? 'checked' : ''}> ${esc(n)}</label></li>`).join('')}</ul></section>`).join('')}
-    <details class="cartao"><summary><strong>Ajustar a lista</strong></summary>
+    <details class="cartao"><summary class="com-icone sec">${iconeSecao('ajustes')}<strong>Ajustar a lista</strong></summary>
       <label><input type="checkbox" data-acao="substitutas" ${prefs.incluirSubstitutas ? 'checked' : ''}> Incluir os ingredientes da refeição substituta (sanduíche)</label>
       <h3>Trocas que eu faço</h3>
       ${comTroca.map(({ r, i, k }) => `<p><label>${esc(r.nome)} — ${esc(i.nome)}: <select data-item="${esc(k)}" data-original="${esc(i.nome)}">

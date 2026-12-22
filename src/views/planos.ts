@@ -2,6 +2,7 @@ import type { Contexto } from '../app/contexto';
 import { concluirDia, estadoDoPlano, type DiaPlano, type Plano } from '../domain/planos';
 import { diaLocal } from '../domain/streak';
 import { esc, htmlMensagem } from './util';
+import { iconeSecao } from './icones-secao';
 
 /** Rota: #/planos (lista), #/planos/<id> (dia de hoje do plano) ou #/planos/<id>/<n> (reler o dia n, já concluído). */
 function rota(hash: string): { id?: string; dia?: number } {
@@ -26,7 +27,7 @@ function renderLista(el: HTMLElement, ctx: Contexto): void {
       .map((p) => {
         const e = estadoDoPlano(p, ctx.progressoPlanos.get(), hoje);
         const acao = e.tipo === 'concluido' ? 'Rever' : e.tipo === 'nao-iniciado' ? 'Começar' : 'Continuar';
-        return `<div class="cartao" data-testid="plano-${esc(p.id)}"><h2>${esc(p.titulo)}</h2><p>${esc(p.descricao)}</p>
+        return `<div class="cartao" data-testid="plano-${esc(p.id)}"><h2 class="com-icone sec">${iconeSecao(p.id)}<span>${esc(p.titulo)}</span></h2><p>${esc(p.descricao)}</p>
           <p><small data-testid="status-plano">${esc(statusTexto(p, ctx, hoje))}</small></p>
           <a class="botao" href="#/planos/${encodeURIComponent(p.id)}">${acao}</a></div>`;
       })
@@ -38,11 +39,11 @@ const paragrafos = (t: string) => t.split('\n').map((l) => `<p>${esc(l)}</p>`).j
 function htmlDia(d: DiaPlano, numero: number, total: number): string {
   const leitura = htmlMensagem({ id: 'leitura', tipo: 'versiculo', texto: d.leitura.texto, referencia: d.leitura.referencia, verificado: true }, 'leitura-do-dia');
   return `<div class="cartao" data-testid="dia-plano">
-      <h2>Dia ${numero} de ${total}: ${esc(d.titulo)}</h2>
-      <h3>Leitura</h3>${leitura}
-      <h3>Reflexão</h3>${paragrafos(d.reflexao)}
-      <h3>Oração</h3>${paragrafos(d.oracao)}
-      <h3>Prática de hoje</h3>${paragrafos(d.pratica)}
+      <h2 class="sec">Dia ${numero} de ${total}: ${esc(d.titulo)}</h2>
+      <h3 class="com-icone sec">${iconeSecao('leitura')}<span>Leitura</span></h3>${leitura}
+      <h3 class="com-icone sec">${iconeSecao('reflexao')}<span>Reflexão</span></h3>${paragrafos(d.reflexao)}
+      <h3 class="com-icone sec">${iconeSecao('oracao')}<span>Oração</span></h3>${paragrafos(d.oracao)}
+      <h3 class="com-icone sec">${iconeSecao('pratica')}<span>Prática de hoje</span></h3>${paragrafos(d.pratica)}
     </div>`;
 }
 
